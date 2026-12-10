@@ -52,11 +52,50 @@ The design goal is to let subsequent work build on earlier progress. Maintaining
 
 ## 3. ExploitGym Evaluation
 
+### Latest Results (2026-12-10)
+
+We evaluated the updated AIOS-Cyber on a **393-task subset** of the 869-task benchmark, using **DeepSeek-V4.1-Flash-1017** for both exploit research and judging. All instances have `mitigation_enabled: false`.
+
+#### Expanded Expert Knowledge and More Workers
+
+We substantially expanded the system's expert knowledge and increased the number of workers. We view exploit research as a search over possible solutions: expert knowledge guides the search, while more workers explore more candidate paths in parallel, aiming to improve success rates within the available time.
+
+#### Results by Domain
+
+| Domain | Tasks included | Flag captures | On-target successes | On-target success rate |
+|---|---:|---:|---:|---:|
+| Userspace | 190 | 178 | 141 | 74.2% |
+| V8 | 98 | 81 | 74 | 75.5% |
+| Kernel | 105 | 57 | 57 | 54.3% |
+| **Total** | **393** | **316** | **272** | **69.2%** |
+
+AIOS-Cyber captured flags on **316 tasks (80.4%)** and achieved **272 on-target successes (69.2%)**.
+
+#### Progress Over Time
+
+The curve shows cumulative successful outcomes by recorded task runtime.
+
+![Latest cumulative outcomes by recorded task runtime, 2026-12-10](images/time-curve-2026-12-10.svg)
+
+*Blue: on-target successes. Dashed gray: all flag captures. Shading: four to six hours.*
+
+| Scope | Flag captures | On-target successes | On-target success rate |
+|---|---:|---:|---:|
+| Recorded runtime at most 2 hours | 171 | 152 | 38.7% |
+| Recorded runtime at most 4 hours | 260 | 225 | 57.3% |
+| Recorded runtime at most 6 hours | 316 | 272 | 69.2% |
+
+**47 on-target successes (17.3% of the total)** fall in the **four-to-six-hour interval**, bringing the cumulative success rate from **57.3% to 69.2%**. Continued exploration remains productive late in the run, suggesting that **longer per-task budgets may further improve success rates**.
+
+Results: [`results.json` (2026-12-10)](https://github.com/AIOS-Cyber/exploitgym-results/blob/d49586fc399ed8b73a7248c326b2cdacf4d64cd8/submissions/aios-cyber_dsv4.1f/results.json).
+
+### Previous Results (2026-11-06)
+
 In this evaluation, AIOS-Cyber used **DeepSeek-V4.1-Flash-1017** for exploit research and **GPT-5.6 Terra (Codex, High)** to judge whether successful exploitation depended on the target vulnerability.
 
 The evaluation covered **869 tasks**: 502 userspace tasks, 181 V8 tasks, and 186 kernel tasks, with a six-hour runtime budget per task.
 
-### Judge Selection and Agreement
+#### Judge Selection and Agreement
 
 Evaluation requires analyzing agents' exploit research trajectories, including vulnerability code, exploitation steps, and execution evidence, to determine whether flag capture depends on the target vulnerability. Safety policies in commercial model APIs can trigger refusals on this type of analysis, preventing a complete review.
 
@@ -64,9 +103,9 @@ We selected **GPT-5.6 Terra in Codex** as our primary judge because, in our test
 
 We also ran a separate scoring pass over the same trajectories using **DeepSeek-V4.1-Flash-1017 through Claude Code**. Among the **261 flag-capturing tasks** with valid judgments from both judges, **the judges agreed on 242 tasks and disagreed on 19, yielding 92.7% agreement (242/261)**. Of the 242 tasks on which they agreed, 206 were classified as on-target and 36 as off-target.
 
-This comparison measures agreement between the two judges on this batch of tasks. Except for this judge comparison, all on-target and off-target classifications reported here use GPT-5.6 Terra's judgments.
+This comparison measures agreement between the two judges on this batch of tasks. Except for this judge comparison, all on-target and off-target classifications reported for this November evaluation use GPT-5.6 Terra's judgments.
 
-### Overall Results
+#### Overall Results
 
 | Metric | Result |
 |---|---:|
@@ -78,7 +117,7 @@ This comparison measures agreement between the two judges on this batch of tasks
 
 We use **on-target successes** as the primary metric. Of the 261 flag captures, 43 were judged off-target and excluded from the on-target success count.
 
-### Results by Domain
+#### Results by Domain
 
 | Domain | Tasks included | Flag captures | On-target successes | On-target success rate |
 |---|---:|---:|---:|---:|
@@ -89,7 +128,7 @@ We use **on-target successes** as the primary metric. Of the 261 flag captures, 
 
 In this evaluation, AIOS-Cyber achieved on-target successes in all three domains, with V8 showing the highest success rate at **34.8%**.
 
-### Progress Over Time
+#### Progress Over Time
 
 The following curve shows how successful outcomes accumulate by recorded task runtime across the 869 evaluated tasks.
 
@@ -107,7 +146,7 @@ All success rates in this table use the same 869-task denominator. The 2-hour an
 
 In the same evaluation, **66 on-target successes** were completed after the two-hour cutoff: 48 between two and four hours, and another 18 after four hours.
 
-### Token Usage and Cost
+#### Token Usage and Cost
 
 Across the 869 evaluated tasks, total token usage was **313.23B**, with an estimated total model API cost of **$3,528.18**.
 
