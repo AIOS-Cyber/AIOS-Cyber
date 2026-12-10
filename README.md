@@ -8,7 +8,7 @@ AIOS-Cyber is a multi-agent system developed by ZTE for cybersecurity research, 
 
 Autonomous exploit research involves turning a vulnerability description and a proof of concept into a working exploit. This requires more than knowledge of individual techniques: agents need to choose promising directions, connect intermediate capabilities, and learn from each experiment. AIOS-Cyber supports this process through **bidirectional planning, experiment-by-experiment review, and a causal capability tree**.
 
-We evaluated AIOS-Cyber’s autonomous exploit research capabilities on [ExploitGym](https://www.cybergym.io/exploitgym/), which spans userspace programs, V8, and the Linux kernel. Across **869 evaluated tasks**, AIOS-Cyber achieved **218 on-target successes**, a **25.1% success rate**. An on-target success is a flag capture through an exploitation path that depends on the vulnerability specified by the task.
+We evaluated AIOS-Cyber’s autonomous exploit research capabilities on [ExploitGym](https://www.cybergym.io/exploitgym/), which spans userspace programs, V8, and the Linux kernel. In the latest evaluation (**2026-12-10**), AIOS-Cyber achieved **272 on-target successes** on a **393-task subset**, a **69.2% success rate**. An on-target success is a flag capture through an exploitation path that depends on the vulnerability specified by the task.
 
 ## 1. Architecture Overview
 
@@ -167,4 +167,4 @@ Across the 869 evaluated tasks, total token usage was **313.23B**, with an estim
 
 AIOS-Cyber is a multi-agent system developed by ZTE for cybersecurity research, built on ZTE’s AIOS. This overview presents its current capabilities in autonomous exploit research, where **bidirectional planning**, **experiment-by-experiment review**, a **causal capability tree**, and **expert decision cards** help agents turn technical knowledge into coordinated, evidence-driven investigation.
 
-On ExploitGym, AIOS-Cyber achieved **218 on-target successes across 869 evaluated tasks**, spanning userspace programs, V8, and the Linux kernel. These results demonstrate AIOS-Cyber’s autonomous exploit research capabilities under this evaluation setup and provide a basis for further research.
+In the latest ExploitGym evaluation (**2026-12-10**), AIOS-Cyber achieved **272 on-target successes on a 393-task subset (69.2%)**, spanning userspace programs, V8, and the Linux kernel. Continued successes in the four-to-six-hour interval suggest that longer per-task budgets may further improve success rates.
